@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RVパーク近江舞子トーンズ ご利用Q&A（よくある質問）</title>
+    <!-- Tailwind CSS & Google Fonts & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .js-arrow {
+            transition: transform 0.25s ease-in-out;
+            display: inline-block;
+        }
+        .qa-item.is-open .js-arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 min-h-screen pb-24 md:pb-12">
+
+    <!-- Header Section -->
+    <header class="relative bg-gradient-to-br from-emerald-800 via-emerald-950 to-emerald-950 text-white pt-12 pb-16 px-4 text-center overflow-hidden">
+        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-8 bg-stone-50 rounded-t-[32px]"></div>
+
+        <div class="relative max-w-3xl mx-auto z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-sm text-emerald-300 rounded-full text-xs font-bold tracking-wider mb-3 border border-white/5">
+                <i class="fa-solid fa-campground"></i> RV PARK OMI-MAIKO TONES
+            </span>
+            <h1 class="text-2xl md:text-3xl font-extrabold leading-tight tracking-wide text-white drop-shadow-sm">
+                ご利用ガイド ＆ よくある質問
+            </h1>
+            <p class="text-emerald-100/85 text-xs md:text-sm mt-3 max-w-xl mx-auto leading-relaxed">
+                「RVパーク近江舞子トーンズ」を快適に楽しむためのQ&Aです。お困りの際は、検索やカテゴリーをぜひご活用ください。
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 -mt-8 relative z-20">
+
+        <!-- Search Bar -->
+        <div class="bg-white rounded-2xl shadow-md border border-stone-100 p-3 mb-6">
+            <div class="relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass text-emerald-700 absolute left-4"></i>
+                <input type="text" id="search-input" onkeyup="filterQuestions()" placeholder="キーワードを入力（例：当日、BBQ、ドッグラン、キャンセル）" 
+                    class="w-full pl-11 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all duration-200">
+                <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-4 text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Categories Horizontal Scroll -->
+        <div class="mb-6">
+            <div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar scroll-smooth">
+                <button onclick="selectCategory('all')" id="tab-all" class="category-tab shrink-0 px-4 py-2.5 bg-emerald-800 text-white text-xs font-bold rounded-full shadow-sm border border-emerald-800 transition-all duration-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-compass"></i> すべて表示
+                </button>
+                <button onclick="selectCategory('booking')" id="tab-booking" class="category-tab shrink-0 px-4 py-2.5 bg-white text-emerald-800 hover:bg-stone-100 text-xs font-bold rounded-full border border-stone-200 shadow-sm transition-all duration-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-key"></i> 予約・チェックイン
+                </button>
+                <button onclick="selectCategory('rules')" id="tab-rules" class="category-tab shrink-0 px-4 py-2.5 bg-white text-emerald-800 hover:bg-stone-100 text-xs font-bold rounded-full border border-stone-200 shadow-sm transition-all duration-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-tree"></i> 施設のご利用ルール
+                </button>
+                <button onclick="selectCategory('facilities')" id="tab-facilities" class="category-tab shrink-0 px-4 py-2.5 bg-white text-emerald-800 hover:bg-stone-100 text-xs font-bold rounded-full border border-stone-200 shadow-sm transition-all duration-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-map-location-dot"></i> 周辺施設・緊急連絡先
+                </button>
+            </div>
+        </div>
+
+        <!-- Q&A Accordion List -->
+        <div id="qa-container" class="space-y-6">
+
+            <!-- Category: Booking -->
+            <div class="category-group" data-category="booking">
+                <h3 class="text-xs font-bold text-emerald-800/80 uppercase tracking-wider mb-3 ml-1 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> 1. 予約・チェックインについて
+                </h3>
+                <div class="space-y-3">
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                事前の予約は必要ですか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            当施設は<strong>完全WEB予約・クレジットカード決済制</strong>となっております。お電話でのご予約は受け付けておりません。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                当日予約は可能ですか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            <strong>WEBから当日予約可能</strong>です。現地での現金支払いや、お電話でのご予約は受け付けておりませんのでご注意ください。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                チェックイン・チェックアウトの時間は？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            チェックインは<strong>13:00から</strong>、チェックアウトは<strong>翌日10:00まで</strong>となります。ご予約のお時間内であれば、いつでも施設の出入りが可能です。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                無人チェックインはどのように行いますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            ご予約完了後、メールにてお客様専用の<strong>「QRコード」および「暗証番号（6桁）」</strong>をお送りします。現地管理棟の入り口、および入場ゲート横に設置されている無人チェックイン端末にQRコードをかざすか、暗証番号を入力してご入場ください。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                予約はいつからできますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            ご宿泊日の<strong>3か月前から</strong>ご予約が可能です。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                予約方法がわかりません。
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            予約サイトにアクセスしていただき、新規会員登録をお願いします。<br>
+                            登録後、ログインしていただき、希望の区画を選択 ＞ 日付の選択 ＞ 本人情報の入力になります。<br>
+                            会員登録時、ログイン時にエラーが表示される場合は、keyvoxの問い合わせ窓口にお問い合わせください。<br>
+                            <a href="https://support.keyvox.co/desk/portal" target="_blank" class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 bg-emerald-50 text-emerald-800 hover:text-emerald-950 hover:bg-emerald-100 rounded-lg text-xs font-bold transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i> keyvox 問い合わせポータル</a>
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                予約完了メールが届きません。
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            迷惑メールフォルダに振り分けられている可能性がございます。迷惑メールフォルダをご確認いただき、見つからない場合は直接ご連絡ください。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                予約を変更・キャンセルしたい。
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            「keyvox」にログインいただき、「≡」から「keyvox」を選択すると、ご予約の変更やキャンセルが可能です。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                キャンセル料はかかりますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            直前のキャンセルの場合は、以下のキャンセル料を頂戴します。<br>
+                            <span class="font-bold text-emerald-850">【通常予約】</span>
+                            <ul class="list-disc pl-5 my-1 space-y-0.5 text-stone-700">
+                                <li>ご予約日の2日前：30％</li>
+                                <li>ご予約日の前日：50％</li>
+                                <li>ご予約日当日：100％</li>
+                            </ul>
+                            <span class="font-bold text-emerald-850 mt-2 block">【楽天トラベルキャンプ経由の予約】</span>
+                            <ul class="list-disc pl-5 my-1 space-y-0.5 text-stone-700">
+                                <li>ご予約日の4日前〜2日前：30%</li>
+                                <li>ご予約日の前日：50%</li>
+                                <li>ご予約日当日：100%</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                チェックイン時刻に遅れそうです。
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            13:00～翌10:00までの間であれば、お好きな時間にご入場いただけます（無人運営のため遅刻連絡なども必要ありません）。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                連泊予約はできますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            連泊でご利用いただけます。ご予約期間中は、<strong>同一のQRコード、暗証番号でご利用いただけます。</strong>ご予約の期間内であれば、いつでも施設の出入りが可能です。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                貸切予約はできますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            貸切予約は可能です。オフ会やイベントにぜひご活用ください。<br>
+                            <span class="font-bold text-emerald-850">■ 料金：</span>50,000円（税込）／1日<br>
+                            <span class="text-xs text-stone-500">（※全区画を個別に予約した場合の約30%OFFになります。ご希望日にすでに他のお客様のご予約がある場合、貸切はいただけません。）</span><br><br>
+                            <span class="font-bold text-emerald-850">■ お支払い方法：</span>銀行振込（代表者様より事前振込）<br><br>
+                            <span class="font-bold text-emerald-850">■ 貸切予約方法：</span><br>
+                            通常予約サイトからはお申込みいただけません。<strong>ご利用日の2週間前までにお電話でご予約</strong>ください。空き状況に問題がなければ当施設で全区画をまとめて予約し、完了後、入場用QRコードをメールでお送りします。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Rules -->
+            <div class="category-group mt-6" data-category="rules">
+                <h3 class="text-xs font-bold text-emerald-800/80 uppercase tracking-wider mb-3 ml-1 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> 2. 施設のご利用ルールについて
+                </h3>
+                <div class="space-y-3">
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-tree mr-1"></i>Q.</span>
+                                利用できる車のサイズ制限はありますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            各区画内に収まるサイズまでご利用いただけます。<br>
+                            <ul class="list-disc pl-5 my-1 text-stone-700">
+                                <li><strong>スタンダード区画（RV1〜11）：</strong>縦8m × 横5m</li>
+                                <li><strong>大区画（RV12〜13）：</strong>縦8m × 横8m</li>
+                            </ul>
+                            トレーラーは区画内に収まるよう、連結を外していただければご利用いただけます。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-tree mr-1"></i>Q.</span>
+                                1区画に2台駐車することはできますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            <strong>1区画に対して1台の駐車</strong>となります。複数台でご来場の場合は、あらかじめ台数分の区画をご予約ください。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-tree mr-1"></i>Q.</span>
+                                テントやオーニングの設営は可能ですか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            ご予約された区画の範囲内であれば、<strong>テントの設営、サイドオーニングの展開、テーブルや椅子の設置</strong>が可能です。
+                        </div>
+                    </div>
+
+                    <!-- 追加したテント泊のQ&A -->
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-tree mr-1"></i>Q.</span>
+                                設置したテント内で寝泊まりは可能ですか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            <strong>可能です。</strong>ご予約された区画の範囲内（スタンダード区画：8m×5m、大区画：8m×8m）であれば、テントを設営してその中でお休みいただけます。普通車でお越しになり、車横にテントを張ってご宿泊されるお客様も多数いらっしゃいます。
+                        </div>
+                    </div>
+
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-tree mr-1"></i>Q.</span>
+                                普通車でも利用できますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            キャンピングカーではない<strong>一般車（普通車）でもご利用可能</strong>です。一般車の横にテントを設置してご宿泊されるお客様も多数いらっしゃいます。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-paw mr-1"></i>Q.</span>
+                                ペット（犬）と一緒に利用できますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            ペット連れでのご利用は大歓迎です。当施設は、施設利用者様限定で無料で利用できる<strong>約3,500㎡の広大なドッグランを併設</strong>しております。なお、ドッグラン外のエリアでは必ずリードを着用し、フンの処理は飼い主様の責任で確実に行ってください。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-bolt mr-1"></i>Q.</span>
+                                AC電源はどのように使いますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            全区画にAC電源（<strong>20A、100V、合計2000Wまで</strong>）を完備しています。電源ボックスの鍵を開けてご利用ください。<br>
+                            電源ボックスの鍵は、管理棟内のラックに設置している「ご利用マニュアル」に付属しています。チェックアウト時には必ず電源ボックスを施錠し、鍵を元の位置に戻してください。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-fire-burner mr-1"></i>Q.</span>
+                                BBQや焚き火はできますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            カセットコンロ等を使用した、区画内での車外調理は可能です。<br>
+                            ただし、<strong>炭を使用しての調理、焚き火、花火は禁止</strong>しております。無人運営の施設であるため、安全の観点からご了承くださいませ。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-trash-can mr-1"></i>Q.</span>
+                                ゴミの回収は有料ですか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            <strong>ゴミの回収は無料</strong>です。管理棟横にある指定のゴミ捨て場へ、分別（可燃ゴミ、缶・ペットボトル、ビンなど）を行った上で、ゴミ袋に入れて破棄してください。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-droplet-slash mr-1"></i>Q.</span>
+                                ダンプステーションはありますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            ダンプステーションは<strong>ございません</strong>。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-temperature-arrow-up mr-1"></i>Q.</span>
+                                灯油ストーブは使用できますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            はい、<strong>ご使用いただけます。</strong>換気等に十分に注意して安全にご利用ください。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Facilities -->
+            <div class="category-group mt-6" data-category="facilities">
+                <h3 class="text-xs font-bold text-emerald-800/80 uppercase tracking-wider mb-3 ml-1 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> 3. 周辺施設・緊急連絡先
+                </h3>
+                <div class="space-y-3">
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-map-location-dot mr-1"></i>Q.</span>
+                                近くに入浴施設やスーパーはありますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            近隣の便利なお店や施設は以下の通りです。<br>
+                            <ul class="list-disc pl-5 my-1 space-y-1 text-stone-700">
+                                <li><strong>入浴施設：「天然温泉 比良とぴあ」</strong>（お車で約8分）が最も近く便利です。管理棟内のパンフレットスタンドに割引券をご用意しておりますのでぜひご活用ください。</li>
+                                <li><strong>スーパー：「平和堂志賀店」</strong>（お車で約10分）にて、食材や飲み物の買い出しが可能です。</li>
+                                <li><strong>コンビニ：「セブンイレブン」</strong>（お車で約5分）が最寄りにございます。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-map-location-dot mr-1"></i>Q.</span>
+                                近くに観光施設はありますか？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            当施設から徒歩圏内に、<strong>「近江舞子中浜水泳場（湖水浴場）」</strong>がございます。<br>
+                            その他、お車での観光エリアとして以下がおすすめです。ぜひ、湖西の魅力をお楽しみください。
+                            <ul class="list-disc pl-5 mt-2 space-y-1 text-stone-700">
+                                <li><strong>琵琶湖バレイ：</strong>お車で約20分</li>
+                                <li><strong>白髭神社：</strong>お車で約10分</li>
+                                <li><strong>メタセコイア並木：</strong>お車で約40分</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-phone mr-1"></i>Q.</span>
+                                夜間にトラブルや緊急事態が発生した場合は？
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            ご予約確定時にお送りしている<strong>「予約メール」に緊急連絡先電話番号を記載</strong>しております。<br>
+                            万が一、滞在中に設備の故障や破損、不審者の侵入等が発生した場合は、速やかにそちらの番号までご連絡ください。（※防犯上、場内には複数の監視カメラがリアルタイムで稼働しております。）
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- No Results Msg -->
+        <div id="no-results" class="hidden bg-white rounded-2xl border border-stone-150 p-8 text-center text-slate-500 mt-6 shadow-sm">
+            <i class="fa-solid fa-mountain text-emerald-600/30 text-5xl mb-3 animate-pulse"></i>
+            <p class="text-sm font-bold text-slate-700">該当する質問が見つかりませんでした。</p>
+            <p class="text-xs text-slate-400 mt-1">別のキーワードでお試しいただくか、カテゴリーを選択し直してください。</p>
+        </div>
+
+    </main>
+
+    <!-- Script -->
+    <script>
+        function toggleAccordion(button) {
+            const item = button.closest('.qa-item');
+            const answer = button.nextElementSibling;
+            
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                if (item) item.classList.add('is-open');
+            } else {
+                answer.classList.add('hidden');
+                if (item) item.classList.remove('is-open');
+            }
+        }
+
+        let activeCategory = 'all';
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            const tabs = document.querySelectorAll('.category-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-emerald-800', 'text-white', 'shadow-sm', 'border-emerald-800');
+                tab.classList.add('bg-white', 'text-emerald-800', 'border-stone-200');
+            });
+            const activeTab = document.getElementById(`tab-${catId}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-emerald-800', 'border-stone-200');
+                activeTab.classList.add('bg-emerald-800', 'text-white', 'shadow-sm', 'border-emerald-800');
+            }
+            filterQuestions();
+        }
+
+        function filterQuestions() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const clearBtn = document.getElementById('clear-search');
+            clearBtn.classList.toggle('hidden', query.length === 0);
+
+            const groups = document.querySelectorAll('.category-group');
+            let totalVisible = 0;
+
+            groups.forEach(group => {
+                const groupCategory = group.getAttribute('data-category');
+                const groupTitle = group.querySelector('h3');
+                const items = group.querySelectorAll('.qa-item');
+                let visibleInGroup = 0;
+                const catMatch = (activeCategory === 'all' || activeCategory === groupCategory);
+
+                items.forEach(item => {
+                    const qText = item.querySelector('button').innerText.toLowerCase();
+                    const aText = item.querySelector('.qa-answer').innerText.toLowerCase();
+                    const textMatch = qText.includes(query) || aText.includes(query);
+
+                    if (catMatch && textMatch) {
+                        item.classList.remove('hidden');
+                        visibleInGroup++;
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+
+                if (catMatch && visibleInGroup > 0) {
+                    group.classList.remove('hidden');
+                    if (groupTitle) groupTitle.classList.remove('hidden');
+                    totalVisible += visibleInGroup;
+                } else {
+                    group.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('no-results').classList.toggle('hidden', totalVisible > 0);
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            filterQuestions();
+        }
+    </script>
+</body>
+</html>
