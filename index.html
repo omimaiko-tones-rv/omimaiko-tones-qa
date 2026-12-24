@@ -144,6 +144,19 @@
                         <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
                             <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
                                 <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
+                                チェックイン用のQRコード／暗証番号がわからない。
+                            </span>
+                            <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </button>
+                        <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
+                            予約サイトにログインいただき、<strong>「鍵」</strong>（スマートフォンの場合は鍵マーク）をクリックしてください。<br>
+                            該当のご予約をご選択いただくと、QRコードおよび暗証番号（アクセスコード）が表示されます。
+                        </div>
+                    </div>
+                    <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
+                        <button onclick="toggleAccordion(this)" class="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none">
+                            <span class="font-bold text-slate-900 text-sm md:text-base flex items-start gap-2">
+                                <span class="text-emerald-700 font-extrabold flex items-center"><i class="fa-solid fa-circle-question mr-1"></i>Q.</span>
                                 予約はいつからできますか？
                             </span>
                             <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
@@ -161,10 +174,11 @@
                             <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
                         </button>
                         <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
-                            予約サイトにアクセスしていただき、新規会員登録をお願いします。<br>
-                            登録後、ログインしていただき、希望の区画を選択 ＞ 日付の選択 ＞ 本人情報の入力になります。<br>
-                            会員登録時、ログイン時にエラーが表示される場合は、keyvoxの問い合わせ窓口にお問い合わせください。<br>
-                            <a href="https://support.keyvox.co/desk/portal" target="_blank" class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 bg-emerald-50 text-emerald-800 hover:text-emerald-950 hover:bg-emerald-100 rounded-lg text-xs font-bold transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i> keyvox 問い合わせポータル</a>
+                            予約サイトにアクセスしていただき、ご希望の区画および日時をご選択ください。画面の案内に従ってお進みいただき、ご予約者様情報をご入力ください。<br>
+                            <strong>「メール認証して予約確定」</strong>というボタンをクリックしていただき、認証が完了すると、ご予約枠が確保されます。<br>
+                            その後の画面でクレジットカード情報を入力いただくと、ご予約確定となります。<br>
+                            予約確定のメールが送信されますのでご確認ください。<br>
+                            また、予約サイトにアクセスいただき、<strong>「ログイン」</strong>ボタンから再度メール認証を行っていただくと、ご予約一覧が表示されます。
                         </div>
                     </div>
                     <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
@@ -188,7 +202,8 @@
                             <span class="js-arrow text-emerald-700 mt-1 shrink-0"><i class="fa-solid fa-chevron-down text-xs"></i></span>
                         </button>
                         <div class="qa-answer hidden border-t border-stone-50 bg-stone-50/50 p-4 md:p-5 text-xs md:text-sm text-slate-650 leading-relaxed">
-                            「keyvox」にログインいただき、「≡」から「keyvox」を選択すると、ご予約の変更やキャンセルが可能です。
+                            予約サイトにログインいただき、<strong>「予約一覧」</strong>をクリックいただくと、これまでのご予約が表示されます。<br>
+                            変更・キャンセルしたいご予約を選択し、画面の案内に従い操作を行ってください。
                         </div>
                     </div>
                     <div class="qa-item bg-white rounded-xl border border-stone-150 shadow-sm overflow-hidden transition-all duration-200">
@@ -251,9 +266,11 @@
                             貸切予約は可能です。オフ会やイベントにぜひご活用ください。<br>
                             <span class="font-bold text-emerald-850">■ 料金：</span>50,000円（税込）／1日<br>
                             <span class="text-xs text-stone-500">（※全区画を個別に予約した場合の約30%OFFになります。ご希望日にすでに他のお客様のご予約がある場合、貸切はいただけません。）</span><br><br>
-                            <span class="font-bold text-emerald-850">■ お支払い方法：</span>銀行振込（代表者様より事前振込）<br><br>
                             <span class="font-bold text-emerald-850">■ 貸切予約方法：</span><br>
-                            通常予約サイトからはお申込みいただけません。<strong>ご利用日の2週間前までにお電話でご予約</strong>ください。空き状況に問題がなければ当施設で全区画をまとめて予約し、完了後、入場用QRコードをメールでお送りします。
+                            予約サイトからお申込みいただけます（WEB予約）。<br>
+                            <a href="https://booking.unlockos.io/omimaiko-tones?config=55013e40-98d0-4367-aa19-7e7756fc2c05" target="_blank" class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 bg-emerald-50 text-emerald-800 hover:text-emerald-950 hover:bg-emerald-100 rounded-lg text-xs font-bold transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i> 貸切予約サイト（UnlockOS）</a><br><br>
+                            <span class="font-bold text-emerald-850">■ お支払い方法：</span><br>
+                            クレジットカードでお支払いください。
                         </div>
                     </div>
                 </div>
